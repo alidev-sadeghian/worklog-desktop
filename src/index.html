@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سررسید کاری روزانه</title>
+
+    <!-- Persian Font: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Local Offline Tailwind CSS -->
+    <script src="libs/tailwind.js"></script>
+    <script>
+        (function () {
+            var savedTheme = localStorage.getItem('worklog_theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else if (savedTheme === 'blue') {
+                document.documentElement.classList.add('theme-blue');
+            }
+        })();
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Segoe UI', 'Tahoma', 'sans-serif'],
+                    },
+                    colors: {
+                        diary: {
+                            bg: '#ede8df',
+                            paper: '#fdfbf7',
+                            lines: '#e8e2d5',
+                            margin: '#e0c9c9',
+                            dark: '#2c2724',
+                            accent: '#8b5a2b',
+                            accentHover: '#6e441d',
+                            leather: '#4a3728',
+                        }
+                    },
+                    boxShadow: {
+                        'book': '0 20px 40px -15px rgba(44, 39, 36, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05)',
+                        'page-left': 'inset -12px 0 18px -10px rgba(0,0,0,0.12)',
+                        'page-right': 'inset 12px 0 18px -10px rgba(0,0,0,0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Local Offline Alpine.js -->
+    <script defer src="libs/alpine.min.js"></script>
+
+    <style>
+        [x-cloak] { display: none !important; }
+
+        body {
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+            background: #ede8df;
+            background-image: 
+                radial-gradient(#d5ccbd 0.75px, transparent 0.75px),
+                radial-gradient(#d5ccbd 0.75px, #ede8df 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            user-select: none;
+        }
+
+        /* Lined paper effect */
+        .lined-paper {
+            background-color: #fdfbf7;
+            background-image: linear-gradient(#ede7db 1px, transparent 1px);
+            background-size: 100% 2.25rem;
+            line-height: 2.25rem;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d8cebf;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b5a691;
+        }
+
+        /* Apple Notes style Rich Editor */
+        .note-editor-area:empty:before {
+            content: attr(data-placeholder);
+            color: #a8a29e;
+            pointer-events: none;
+        }
+        .note-editor-area h2 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #292524;
+            margin: 0.4rem 0;
+        }
+        .note-editor-area ul {
+            list-style-type: disc;
+            padding-right: 1.5rem;
+            margin: 0.35rem 0;
+        }
+        .note-editor-area ol {
+            list-style-type: decimal;
+            padding-right: 1.5rem;
+            margin: 0.35rem 0;
+        }
+        .note-editor-area a {
+            color: #b45309;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .perf-list-item {
+            content-visibility: auto;
+            contain-intrinsic-size: auto 44px;
+        }
+
+        /* ================= DARK MODE (Night Leather & Charcoal Paper) ================= */
+        html.dark body {
+            background-color: #16120f;
+            background-image:
+                radial-gradient(#2a221c 0.75px, transparent 0.75px),
+                radial-gradient(#2a221c 0.75px, #16120f 0.75px);
+            color: #e7dfd3;
+        }
+        html.dark ::-webkit-scrollbar-thumb {
+            background: #4a4038;
+        }
+        html.dark ::-webkit-scrollbar-thumb:hover {
+            background: #63564b;
+        }
+        html.dark .bg-diary-paper {
+            background-color: #211d1a !important;
+        }
+        html.dark .bg-gradient-to-r.from-diary-paper {
+            background-image: linear-gradient(to right, #231f1b, #201c19, #231f1b) !important;
+        }
+        html.dark .bg-gradient-to-br.from-stone-800 {
+            background-image: linear-gradient(to bottom right, #2c2017, #1e1610, #140f0b) !important;
+            box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+        }
+        html.dark .bg-white,
+        html.dark .bg-white\/85,
+        html.dark .bg-white\/80,
+        html.dark .bg-white\/70 {
+            background-color: #2b2622 !important;
+        }
+        html.dark .hover\:bg-white:hover,
+        html.dark .hover\:bg-white\/70:hover {
+            background-color: #342e29 !important;
+        }
+        html.dark .bg-stone-50,
+        html.dark .bg-stone-50\/70 {
+            background-color: #26211d !important;
+        }
+        html.dark .bg-stone-100,
+        html.dark .bg-stone-100\/90,
+        html.dark .bg-stone-100\/80,
+        html.dark .bg-stone-100\/50 {
+            background-color: #2f2924 !important;
+        }
+        html.dark .hover\:bg-stone-100:hover,
+        html.dark .hover\:bg-stone-100\/80:hover,
+        html.dark .hover\:bg-stone-100\/90:hover {
+            background-color: #352e29 !important;
+        }
+        html.dark .bg-stone-200,
+        html.dark .hover\:bg-stone-200:hover,
+        html.dark .hover\:bg-stone-200\/70:hover {
+            background-color: #3b332d !important;
+        }
+        html.dark .bg-stone-300 {
+            background-color: #2d2621 !important;
+        }
+        html.dark .border-stone-100 {
+            border-color: #312b26 !important;
+        }
+        html.dark .border-stone-200,
+        html.dark .border-stone-200\/90,
+        html.dark .border-stone-200\/80,
+        html.dark .border-stone-200\/70,
+        html.dark .border-stone-200\/60,
+        html.dark .hover\:border-stone-200\/60:hover {
+            border-color: #3b332c !important;
+        }
+        html.dark .border-stone-300 {
+            border-color: #4a4037 !important;
+        }
+        html.dark .divide-stone-100 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #332c26 !important;
+        }
+        html.dark .text-stone-900,
+        html.dark .text-diary-leather {
+            color: #f5efe6 !important;
+        }
+        html.dark .text-stone-800 {
+            color: #e7dfd3 !important;
+        }
+        html.dark .text-stone-700,
+        html.dark .hover\:text-stone-700:hover {
+            color: #d1c7b8 !important;
+        }
+        html.dark .text-stone-600 {
+            color: #b5aa99 !important;
+        }
+        html.dark .text-stone-500 {
+            color: #9a8f7f !important;
+        }
+        html.dark .text-stone-400 {
+            color: #7d7365 !important;
+        }
+        html.dark .text-stone-300 {
+            color: #5e554a !important;
+        }
+        html.dark .placeholder-stone-400::placeholder,
+        html.dark .placeholder-stone-300::placeholder {
+            color: #786e60 !important;
+        }
+        html.dark .bg-diary-leather {
+            background-color: #7c4d25 !important;
+        }
+        html.dark .bg-amber-50,
+        html.dark .bg-amber-50\/90,
+        html.dark .bg-amber-50\/70,
+        html.dark .bg-amber-50\/50,
+        html.dark .hover\:bg-amber-50:hover,
+        html.dark .hover\:bg-amber-50\/80:hover,
+        html.dark .hover\:bg-amber-50\/90:hover {
+            background-color: rgba(217, 119, 6, 0.16) !important;
+        }
+        html.dark .bg-amber-100,
+        html.dark .bg-amber-100\/90,
+        html.dark .hover\:bg-amber-100:hover,
+        html.dark .hover\:bg-amber-100\/80:hover {
+            background-color: rgba(217, 119, 6, 0.25) !important;
+        }
+        html.dark .text-amber-700,
+        html.dark .text-amber-800,
+        html.dark .text-amber-800\/80,
+        html.dark .text-amber-900 {
+            color: #fbbf24 !important;
+        }
+        html.dark .border-amber-200,
+        html.dark .border-amber-200\/80,
+        html.dark .border-amber-200\/90,
+        html.dark .border-amber-300,
+        html.dark .border-amber-400 {
+            border-color: rgba(245, 158, 11, 0.4) !important;
+        }
+        html.dark .bg-green-100 {
+            background-color: rgba(34, 197, 94, 0.18) !important;
+        }
+        html.dark .border-green-300 {
+            border-color: rgba(34, 197, 94, 0.38) !important;
+        }
+        html.dark .text-green-800 {
+            color: #86efac !important;
+        }
+        html.dark .hover\:bg-red-50:hover {
+            background-color: rgba(239, 68, 68, 0.16) !important;
+        }
+        html.dark .text-red-700,
+        html.dark .text-red-600\/80 {
+            color: #f87171 !important;
+        }
+        html.dark .border-red-200\/60 {
+            border-color: rgba(248, 113, 113, 0.3) !important;
+        }
+        html.dark input[type="time"],
+        html.dark select {
+            color-scheme: dark;
+        }
+        html.dark .note-editor-area:empty:before {
+            color: #786e60;
+        }
+        html.dark .note-editor-area h2 {
+            color: #f5efe6;
+        }
+        html.dark .note-editor-area a {
+            color: #fbbf24;
+        }
+
+        /* ================= BLUE THEME (Midnight Navy & Periwinkle) ================= */
+        html.theme-blue body {
+            background-color: #0B101D;
+            background-image:
+                radial-gradient(#1D2740 0.75px, transparent 0.75px),
+                radial-gradient(#1D2740 0.75px, #0B101D 0.75px);
+            color: #F1F5F9;
+        }
+        html.theme-blue ::-webkit-scrollbar-thumb {
+            background: #2E3B59;
+        }
+        html.theme-blue ::-webkit-scrollbar-thumb:hover {
+            background: #42537A;
+        }
+        html.theme-blue ::selection {
+            background-color: rgba(123, 150, 247, 0.30);
+            color: #FFFFFF;
+        }
+        html.theme-blue .bg-diary-paper {
+            background-color: #131A2B !important;
+        }
+        html.theme-blue .bg-gradient-to-r.from-diary-paper {
+            background-image: linear-gradient(to right, #141C2E, #131A2B, #141C2E) !important;
+        }
+        html.theme-blue .bg-gradient-to-br.from-stone-800 {
+            background-image: linear-gradient(to bottom right, #161E31, #0E1525, #0B101D) !important;
+            box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(123, 150, 247, 0.14) !important;
+        }
+        html.theme-blue .bg-white,
+        html.theme-blue .bg-white\/85,
+        html.theme-blue .bg-white\/80,
+        html.theme-blue .bg-white\/70 {
+            background-color: #1B2438 !important;
+        }
+        html.theme-blue .hover\:bg-white:hover,
+        html.theme-blue .hover\:bg-white\/70:hover {
+            background-color: #212B42 !important;
+        }
+        html.theme-blue .bg-stone-50,
+        html.theme-blue .bg-stone-50\/70 {
+            background-color: #161E31 !important;
+        }
+        html.theme-blue .bg-stone-100,
+        html.theme-blue .bg-stone-100\/90,
+        html.theme-blue .bg-stone-100\/80,
+        html.theme-blue .bg-stone-100\/50 {
+            background-color: #1B2438 !important;
+        }
+        html.theme-blue .hover\:bg-stone-100:hover,
+        html.theme-blue .hover\:bg-stone-100\/80:hover,
+        html.theme-blue .hover\:bg-stone-100\/90:hover {
+            background-color: #25304A !important;
+        }
+        html.theme-blue .bg-stone-200,
+        html.theme-blue .hover\:bg-stone-200:hover,
+        html.theme-blue .hover\:bg-stone-200\/70:hover {
+            background-color: #212B42 !important;
+        }
+        html.theme-blue .bg-stone-300 {
+            background-color: #26314A !important;
+        }
+        html.theme-blue .border-stone-100 {
+            border-color: #1F2940 !important;
+        }
+        html.theme-blue .border-stone-200,
+        html.theme-blue .border-stone-200\/90,
+        html.theme-blue .border-stone-200\/80,
+        html.theme-blue .border-stone-200\/70,
+        html.theme-blue .border-stone-200\/60,
+        html.theme-blue .hover\:border-stone-200\/60:hover {
+            border-color: #26314A !important;
+        }
+        html.theme-blue .border-stone-300 {
+            border-color: #2E3B59 !important;
+        }
+        html.theme-blue .divide-stone-100 > :not([hidden]) ~ :not([hidden]) {
+            border-color: #26314A !important;
+        }
+        html.theme-blue .text-stone-900,
+        html.theme-blue .text-diary-leather {
+            color: #FFFFFF !important;
+        }
+        html.theme-blue .text-stone-800 {
+            color: #F1F5F9 !important;
+        }
+        html.theme-blue .text-stone-700,
+        html.theme-blue .hover\:text-stone-700:hover {
+            color: #CBD5E1 !important;
+        }
+        html.theme-blue .text-stone-600 {
+            color: #94A3B8 !important;
+        }
+        html.theme-blue .text-stone-500 {
+            color: #8A99B5 !important;
+        }
+        html.theme-blue .text-stone-400 {
+            color: #64748B !important;
+        }
+        html.theme-blue .text-stone-300 {
+            color: #475569 !important;
+        }
+        html.theme-blue .placeholder-stone-400::placeholder,
+        html.theme-blue .placeholder-stone-300::placeholder {
+            color: #64748B !important;
+        }
+        html.theme-blue .bg-diary-leather,
+        html.theme-blue .bg-diary-accent {
+            background-color: #7B96F7 !important;
+            color: #0B101D !important;
+        }
+        html.theme-blue .bg-diary-leather.text-amber-100,
+        html.theme-blue .bg-diary-leather.text-amber-50,
+        html.theme-blue .bg-diary-leather.text-white,
+        html.theme-blue .bg-diary-accent.text-white {
+            color: #0B101D !important;
+        }
+        html.theme-blue .bg-diary-leather:hover,
+        html.theme-blue .hover\:bg-diary-accentHover:hover {
+            background-color: #6783F0 !important;
+        }
+        html.theme-blue .via-diary-leather {
+            --tw-gradient-via: #1D2740 !important;
+            --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-via), var(--tw-gradient-to) !important;
+        }
+        html.theme-blue .bg-amber-600 {
+            background-color: #4F6FE8 !important;
+            color: #FFFFFF !important;
+        }
+        html.theme-blue .bg-amber-300 {
+            background-color: #38BDF8 !important;
+        }
+        html.theme-blue .bg-amber-200 {
+            background-color: #33446B !important;
+        }
+        html.theme-blue .text-diary-accent {
+            color: #7B96F7 !important;
+        }
+        html.theme-blue .border-diary-accent,
+        html.theme-blue .focus\:border-diary-accent:focus {
+            border-color: #7B96F7 !important;
+        }
+        html.theme-blue .ring-amber-500,
+        html.theme-blue .ring-amber-200\/60,
+        html.theme-blue .ring-amber-200\/70,
+        html.theme-blue .ring-amber-700\/30,
+        html.theme-blue .focus\:ring-amber-200\/50:focus,
+        html.theme-blue .focus\:ring-amber-300:focus,
+        html.theme-blue .focus\:ring-amber-400:focus {
+            --tw-ring-color: rgba(123, 150, 247, 0.35) !important;
+        }
+        html.theme-blue input[type="checkbox"] {
+            accent-color: #7B96F7;
+        }
+        html.theme-blue .bg-amber-50,
+        html.theme-blue .bg-amber-50\/90,
+        html.theme-blue .bg-amber-50\/70,
+        html.theme-blue .bg-amber-50\/50,
+        html.theme-blue .hover\:bg-amber-50:hover,
+        html.theme-blue .hover\:bg-amber-50\/80:hover,
+        html.theme-blue .hover\:bg-amber-50\/90:hover {
+            background-color: rgba(123, 150, 247, 0.14) !important;
+        }
+        html.theme-blue .bg-amber-100,
+        html.theme-blue .bg-amber-100\/90,
+        html.theme-blue .hover\:bg-amber-100:hover,
+        html.theme-blue .hover\:bg-amber-100\/80:hover {
+            background-color: rgba(123, 150, 247, 0.22) !important;
+        }
+        html.theme-blue .text-amber-700,
+        html.theme-blue .text-amber-800,
+        html.theme-blue .text-amber-800\/80,
+        html.theme-blue .text-amber-900,
+        html.theme-blue .hover\:text-amber-950:hover {
+            color: #96ACFA !important;
+        }
+        html.theme-blue .border-amber-200,
+        html.theme-blue .border-amber-200\/80,
+        html.theme-blue .border-amber-200\/90,
+        html.theme-blue .border-amber-300,
+        html.theme-blue .border-amber-400,
+        html.theme-blue .border-amber-700\/50 {
+            border-color: rgba(123, 150, 247, 0.38) !important;
+        }
+        html.theme-blue .bg-green-100 {
+            background-color: rgba(16, 185, 129, 0.14) !important;
+        }
+        html.theme-blue .border-green-300 {
+            border-color: rgba(16, 185, 129, 0.35) !important;
+        }
+        html.theme-blue .text-green-800 {
+            color: #34D399 !important;
+        }
+        html.theme-blue .hover\:bg-red-50:hover {
+            background-color: rgba(239, 68, 68, 0.14) !important;
+        }
+        html.theme-blue .text-red-700,
+        html.theme-blue .text-red-600\/80 {
+            color: #F87171 !important;
+        }
+        html.theme-blue .border-red-200\/60 {
+            border-color: rgba(239, 68, 68, 0.35) !important;
+        }
+        html.theme-blue input[type="time"],
+        html.theme-blue select {
+            color-scheme: dark;
+        }
+        html.theme-blue .note-editor-area:empty:before {
+            color: #64748B;
+        }
+        html.theme-blue .note-editor-area h2 {
+            color: #FFFFFF;
+        }
+        html.theme-blue .note-editor-area a {
+            color: #7B96F7;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-stone-800 flex flex-col justify-between selection:bg-amber-100 selection:text-amber-900"
+      x-data="desktopWorklogApp()"
+      x-init="init()">
+
+    <!-- Top Floating Header / Brand Bar -->
+    <header class="w-full max-w-6xl mx-auto px-4 pt-4 pb-1 flex items-center justify-between gap-4 relative z-40">
+        <div class="flex items-center space-x-reverse space-x-3 flex-shrink-0">
+            <div class="w-10 h-10 rounded-xl bg-diary-leather text-amber-100 flex items-center justify-center shadow-md">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight text-diary-leather">سررسید کاری روزانه</h1>
+                <p class="text-xs text-stone-500">مدیریت لاگ روزانه، تودولیست و آلارم‌های هوشمند</p>
+            </div>
+        </div>
+
+        <!-- Global Search Bar -->
+        <div class="relative flex-1 max-w-md" @click.away="searchOpen = false">
+            <div class="relative flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-stone-400 absolute right-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text"
+                       x-ref="globalSearchInput"
+                       x-model="searchQuery"
+                       @input="onSearchInput()"
+                       @focus="if (searchQuery.trim()) searchOpen = true"
+                       @keydown.escape="searchOpen = false"
+                       @keydown.ctrl.k.window.prevent="$refs.globalSearchInput && $refs.globalSearchInput.focus()"
+                       placeholder="جستجو در سررسید، تودولیست، آلارم و یادداشت..."
+                       class="w-full pr-9 pl-8 py-2 rounded-xl bg-white/85 backdrop-blur border border-stone-200 focus:border-diary-accent focus:bg-white focus:ring-2 focus:ring-amber-200/50 outline-none text-xs sm:text-sm text-stone-800 placeholder-stone-400 shadow-sm transition select-text" />
+                <button type="button"
+                        x-show="searchQuery.trim().length > 0"
+                        @click="clearSearch()"
+                        title="پاک کردن جستجو"
+                        style="display: none;"
+                        class="absolute left-2.5 text-stone-400 hover:text-stone-700 p-0.5 rounded-md transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Search Results Dropdown -->
+            <div x-show="searchOpen && searchQuery.trim().length > 0"
+                 x-transition
+                 style="display: none;"
+                 class="absolute right-0 left-0 mt-1.5 rounded-2xl bg-white shadow-2xl border border-stone-200/90 max-h-[430px] overflow-y-auto z-50 divide-y divide-stone-100">
+                
+                <!-- Empty State -->
+                <template x-if="totalSearchResultsCount === 0">
+                    <div class="py-8 text-center text-stone-400 text-xs">
+                        نتیجه‌ای برای «<span class="font-bold text-stone-600" x-text="searchQuery"></span>» یافت نشد.
+                    </div>
+                </template>
+
+                <!-- 1. Diary Results -->
+                <template x-if="searchResults.diary && searchResults.diary.length > 0">
+                    <div class="p-2">
+                        <div class="px-2.5 py-1 flex items-center justify-between text-[11px] font-bold text-diary-leather">
+                            <span>سررسید روزانه</span>
+                            <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px]"
+                                  x-text="searchResults.diaryTotal > searchResults.diary.length ? (toPersianDigits(searchResults.diary.length) + ' از ' + toPersianDigits(searchResults.diaryTotal)) : toPersianDigits(searchResults.diary.length)"></span>
+                        </div>
+                        <div class="space-y-1 mt-1">
+                            <template x-for="res in searchResults.diary" :key="'sd-' + res.id">
+                                <button type="button"
+                                        @click="goToSearchResult('diary', res)"
+                                        class="w-full text-right px-2.5 py-2 rounded-xl hover:bg-amber-50/90 transition flex flex-col gap-0.5">
+                                    <span class="text-xs font-medium text-stone-800 line-clamp-1"
+                                          :class="res.completed ? 'line-through text-stone-400' : ''"
+                                          x-text="res.content"></span>
+                                    <span class="text-[10px] text-amber-800/80" x-text="res.jalaliFormatted"></span>
+                                </button>
+                            </template>
+                        </div>
+                        <template x-if="searchResults.diaryTotal > searchResults.diary.length">
+                            <button type="button"
+                                    @click.stop="loadMoreSearchSection('diary')"
+                                    class="w-full mt-1.5 py-1.5 rounded-xl text-[11px] font-semibold text-amber-900 bg-amber-50/70 hover:bg-amber-100/80 transition">
+                                نمایش بیشتر سررسید...
+                            </button>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- 2. Todos Results -->
+                <template x-if="searchResults.todos && searchResults.todos.length > 0">
+                    <div class="p-2">
+                        <div class="px-2.5 py-1 flex items-center justify-between text-[11px] font-bold text-diary-leather">
+                            <span>تو دو لیست</span>
+                            <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px]"
+                                  x-text="searchResults.todosTotal > searchResults.todos.length ? (toPersianDigits(searchResults.todos.length) + ' از ' + toPersianDigits(searchResults.todosTotal)) : toPersianDigits(searchResults.todos.length)"></span>
+                        </div>
+                        <div class="space-y-1 mt-1">
+                            <template x-for="res in searchResults.todos" :key="'st-' + res.id">
+                                <button type="button"
+                                        @click="goToSearchResult('todos', res)"
+                                        class="w-full text-right px-2.5 py-2 rounded-xl hover:bg-amber-50/90 transition flex items-center justify-between gap-2">
+                                    <span class="text-xs font-medium text-stone-800 line-clamp-1"
+                                          :class="res.completed ? 'line-through text-stone-400' : ''"
+                                          x-text="res.title"></span>
+                                    <template x-if="res.completed">
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-stone-100 text-stone-500 flex-shrink-0">انجام‌شده</span>
+                                    </template>
+                                </button>
+                            </template>
+                        </div>
+                        <template x-if="searchResults.todosTotal > searchResults.todos.length">
+                            <button type="button"
+                                    @click.stop="loadMoreSearchSection('todos')"
+                                    class="w-full mt-1.5 py-1.5 rounded-xl text-[11px] font-semibold text-amber-900 bg-amber-50/70 hover:bg-amber-100/80 transition">
+                                نمایش بیشتر تو دو لیست...
+                            </button>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- 3. Alarms Results -->
+                <template x-if="searchResults.alarms && searchResults.alarms.length > 0">
+                    <div class="p-2">
+                        <div class="px-2.5 py-1 flex items-center justify-between text-[11px] font-bold text-diary-leather">
+                            <span>آلارم‌ها و یادآور</span>
+                            <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px]"
+                                  x-text="searchResults.alarmsTotal > searchResults.alarms.length ? (toPersianDigits(searchResults.alarms.length) + ' از ' + toPersianDigits(searchResults.alarmsTotal)) : toPersianDigits(searchResults.alarms.length)"></span>
+                        </div>
+                        <div class="space-y-1 mt-1">
+                            <template x-for="res in searchResults.alarms" :key="'sa-' + res.id">
+                                <button type="button"
+                                        @click="goToSearchResult('alarms', res)"
+                                        class="w-full text-right px-2.5 py-2 rounded-xl hover:bg-amber-50/90 transition flex items-center gap-2.5">
+                                    <span class="text-xs font-black font-mono text-diary-leather flex-shrink-0" x-text="res.time"></span>
+                                    <span class="text-xs text-stone-700 line-clamp-1 flex-1" x-text="res.message"></span>
+                                </button>
+                            </template>
+                        </div>
+                        <template x-if="searchResults.alarmsTotal > searchResults.alarms.length">
+                            <button type="button"
+                                    @click.stop="loadMoreSearchSection('alarms')"
+                                    class="w-full mt-1.5 py-1.5 rounded-xl text-[11px] font-semibold text-amber-900 bg-amber-50/70 hover:bg-amber-100/80 transition">
+                                نمایش بیشتر آلارم‌ها...
+                            </button>
+                        </template>
+                    </div>
+                </template>
+
+                <!-- 4. Notes Results -->
+                <template x-if="searchResults.notes && searchResults.notes.length > 0">
+                    <div class="p-2">
+                        <div class="px-2.5 py-1 flex items-center justify-between text-[11px] font-bold text-diary-leather">
+                            <span>یادداشت‌ها</span>
+                            <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px]"
+                                  x-text="searchResults.notesTotal > searchResults.notes.length ? (toPersianDigits(searchResults.notes.length) + ' از ' + toPersianDigits(searchResults.notesTotal)) : toPersianDigits(searchResults.notes.length)"></span>
+                        </div>
+                        <div class="space-y-1 mt-1">
+                            <template x-for="res in searchResults.notes" :key="'sn-' + res.id">
+                                <button type="button"
+                                        @click="goToSearchResult('notes', res)"
+                                        class="w-full text-right px-2.5 py-2 rounded-xl hover:bg-amber-50/90 transition flex flex-col gap-0.5">
+                                    <span class="text-xs font-bold text-stone-900 line-clamp-1" x-text="res.title"></span>
+                                    <template x-if="res.previewText">
+                                        <span class="text-[10px] text-stone-500 line-clamp-1" x-text="res.previewText"></span>
+                                    </template>
+                                </button>
+                            </template>
+                        </div>
+                        <template x-if="searchResults.notesTotal > searchResults.notes.length">
+                            <button type="button"
+                                    @click.stop="loadMoreSearchSection('notes')"
+                                    class="w-full mt-1.5 py-1.5 rounded-xl text-[11px] font-semibold text-amber-900 bg-amber-50/70 hover:bg-amber-100/80 transition">
+                                نمایش بیشتر یادداشت‌ها...
+                            </button>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- Quick Info Today -->
+        <div class="flex items-center gap-2 flex-shrink-0">
+            <template x-if="currentSection === 'diary'">
+                <button @click="goToToday()"
+                        class="px-3.5 py-1.5 text-xs font-semibold rounded-lg bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition shadow-sm flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    برو به امروز
+                </button>
+            </template>
+            <div class="text-xs text-stone-500 bg-white/70 backdrop-blur px-3 py-1.5 rounded-lg border border-stone-200">
+                امروز: <span class="font-bold text-stone-700" x-text="todayJalaliText"></span>
+            </div>
+
+            <!-- Theme Dropdown Switcher -->
+            <div class="relative" @click.outside="themeMenuOpen = false" @keydown.escape.window="themeMenuOpen = false">
+                <button type="button"
+                        @click="themeMenuOpen = !themeMenuOpen"
+                        title="تغییر تم"
+                        aria-label="تغییر تم"
+                        class="p-2 rounded-lg bg-white/70 hover:bg-white text-stone-600 border border-stone-200 transition shadow-sm flex items-center justify-center">
+                    <!-- Sun Icon (Light) -->
+                    <svg x-show="theme === 'light'" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <!-- Moon Icon (Dark) -->
+                    <svg x-show="theme === 'dark'" x-cloak xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-stone-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                    <!-- Sparkles/Blue Icon (Blue) -->
+                    <svg x-show="theme === 'blue'" x-cloak xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#7B96F7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                    </svg>
+                </button>
+
+                <!-- Dropdown with 3 Theme Icons -->
+                <div x-show="themeMenuOpen"
+                     x-cloak
+                     x-transition
+                     class="absolute left-0 mt-2 p-1.5 rounded-xl bg-white border border-stone-200 shadow-xl flex items-center gap-1 z-50"
+                     role="menu"
+                     aria-label="انتخاب تم">
+                    <button type="button"
+                            @click="setTheme('light')"
+                            title="تم روشن"
+                            aria-label="تم روشن"
+                            :class="theme === 'light' ? 'bg-amber-100 ring-1 ring-amber-300' : 'hover:bg-stone-100'"
+                            class="w-8 h-8 rounded-lg flex items-center justify-center transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </button>
+                    <button type="button"
+                            @click="setTheme('dark')"
+                            title="تم تیره"
+                            aria-label="تم تیره"
+                            :class="theme === 'dark' ? 'bg-stone-200 ring-1 ring-stone-400' : 'hover:bg-stone-100'"
+                            class="w-8 h-8 rounded-lg flex items-center justify-center transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-stone-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    </button>
+                    <button type="button"
+                            @click="setTheme('blue')"
+                            title="تم آبی"
+                            aria-label="تم آبی"
+                            :class="theme === 'blue' ? 'bg-[#7B96F7]/20 ring-1 ring-[#7B96F7]' : 'hover:bg-stone-100'"
+                            class="w-8 h-8 rounded-lg flex items-center justify-center transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-[#7B96F7]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Desk / Planner Book Container -->
+    <main class="w-full max-w-6xl mx-auto px-4 py-1 flex-1 flex flex-col justify-center">
+        
+        <!-- Physical Planner Index Tabs (Sticking out of the notebook top) -->
+        <div class="flex items-end gap-1.5 pr-8 pl-4 z-10 -mb-1">
+            <!-- Tab 1: Daily Diary -->
+            <button @click="setSection('diary')"
+                    :class="currentSection === 'diary' 
+                        ? 'bg-diary-leather text-amber-100 font-bold py-2.5 px-6 shadow-md -translate-y-1 z-20 border-t-2 border-r-2 border-l-2 border-amber-700/50' 
+                        : 'bg-stone-300 hover:bg-stone-200 text-stone-700 font-medium py-2 px-5 opacity-90 hover:opacity-100 transition'"
+                    class="rounded-t-2xl text-xs sm:text-sm flex items-center gap-2 transition-all duration-150">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span>سررسید روزانه</span>
+            </button>
+
+            <!-- Tab 2: Todo List -->
+            <button @click="setSection('todos')"
+                    :class="currentSection === 'todos' 
+                        ? 'bg-diary-leather text-amber-100 font-bold py-2.5 px-6 shadow-md -translate-y-1 z-20 border-t-2 border-r-2 border-l-2 border-amber-700/50' 
+                        : 'bg-stone-300 hover:bg-stone-200 text-stone-700 font-medium py-2 px-5 opacity-90 hover:opacity-100 transition'"
+                    class="rounded-t-2xl text-xs sm:text-sm flex items-center gap-2 transition-all duration-150">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                </svg>
+                <span>تو دو لیست</span>
+                <template x-if="activeTodosCount > 0">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold" x-text="toPersianDigits(activeTodosCount)"></span>
+                </template>
+            </button>
+
+            <!-- Tab 3: Alarms -->
+            <button @click="setSection('alarms')"
+                    :class="currentSection === 'alarms' 
+                        ? 'bg-diary-leather text-amber-100 font-bold py-2.5 px-6 shadow-md -translate-y-1 z-20 border-t-2 border-r-2 border-l-2 border-amber-700/50' 
+                        : 'bg-stone-300 hover:bg-stone-200 text-stone-700 font-medium py-2 px-5 opacity-90 hover:opacity-100 transition'"
+                    class="rounded-t-2xl text-xs sm:text-sm flex items-center gap-2 transition-all duration-150">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>آلارم‌ها و یادآور</span>
+                <template x-if="activeAlarmsCount > 0">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold" x-text="toPersianDigits(activeAlarmsCount)"></span>
+                </template>
+            </button>
+
+            <!-- Tab 4: Notes (یادداشت‌ها) -->
+            <button @click="setSection('notes')"
+                    :class="currentSection === 'notes' 
+                        ? 'bg-diary-leather text-amber-100 font-bold py-2.5 px-6 shadow-md -translate-y-1 z-20 border-t-2 border-r-2 border-l-2 border-amber-700/50' 
+                        : 'bg-stone-300 hover:bg-stone-200 text-stone-700 font-medium py-2 px-5 opacity-90 hover:opacity-100 transition'"
+                    class="rounded-t-2xl text-xs sm:text-sm flex items-center gap-2 transition-all duration-150">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                <span>یادداشت‌ها</span>
+                <template x-if="notes.length > 0">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-bold" x-text="toPersianDigits(notes.length)"></span>
+                </template>
+            </button>
+        </div>
+
+        <!-- Physical Book Cover Wrapper -->
+        <div class="w-full rounded-3xl p-3 sm:p-4 bg-gradient-to-br from-stone-800 via-diary-leather to-stone-900 shadow-book relative z-10">
+            
+            <!-- Book Spine Stitching Effect -->
+            <div class="hidden lg:block absolute inset-y-0 left-1/2 -translate-x-1/2 w-8 z-30 pointer-events-none">
+                <div class="h-full w-full flex flex-col justify-around items-center opacity-30 py-6">
+                    <template x-for="i in 12" :key="i">
+                        <div class="w-1.5 h-3 bg-amber-200 rounded-full shadow-inner"></div>
+                    </template>
+                </div>
+            </div>
+
+            <!-- Two-Page Spread Inner Container -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 rounded-2xl overflow-hidden bg-diary-paper border border-stone-300 min-h-[560px] lg:h-[600px] shadow-inner">
+                
+                <!-- ========================================================================= -->
+                <!-- SECTION 1: DAILY DIARY (سررسید روزانه)                                  -->
+                <!-- ========================================================================= -->
+                <template x-if="currentSection === 'diary'">
+                    <!-- Left Page: Jalali Calendar -->
+                    <div class="p-5 sm:p-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-stone-200 shadow-page-left bg-gradient-to-r from-diary-paper via-white to-diary-paper/90">
+                        <div>
+                            <!-- Month Navigation Header -->
+                            <div class="flex items-center justify-between pb-4 border-b border-stone-200/80">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-2xl font-black text-diary-leather" x-text="monthData.month_name"></span>
+                                    <span class="text-2xl font-light text-stone-400" x-text="toPersianDigits(monthData.year)"></span>
+                                </div>
+
+                                <!-- Next/Prev Month Buttons -->
+                                <div class="flex items-center gap-1 bg-stone-100 p-1 rounded-xl border border-stone-200">
+                                    <button @click="navigateMonth('prev')" 
+                                            title="ماه قبل"
+                                            class="p-1.5 rounded-lg text-stone-600 hover:text-stone-900 hover:bg-white transition">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </button>
+                                    <span class="text-xs px-2 font-medium text-stone-500">ماه</span>
+                                    <button @click="navigateMonth('next')" 
+                                            title="ماه بعد"
+                                            class="p-1.5 rounded-lg text-stone-600 hover:text-stone-900 hover:bg-white transition">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Days of Week Header -->
+                            <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-stone-400 mt-4 mb-2">
+                                <span>ش</span>
+                                <span>ی</span>
+                                <span>د</span>
+                                <span>س</span>
+                                <span>چ</span>
+                                <span>پ</span>
+                                <span class="text-red-400">ج</span>
+                            </div>
+
+                            <!-- Monthly Calendar Grid -->
+                            <div class="grid grid-cols-7 gap-1 sm:gap-2">
+                                <template x-for="n in monthData.first_day_weekday" :key="'blank-' + n">
+                                    <div class="aspect-square"></div>
+                                </template>
+
+                                <template x-for="day in monthData.days" :key="day.gregorian_date">
+                                    <button @click="selectDate(day.gregorian_date)"
+                                            :class="{
+                                                'bg-diary-leather text-amber-50 shadow-md font-bold scale-105 ring-2 ring-amber-700/30': currentDay && currentDay.gregorian_date === day.gregorian_date,
+                                                'hover:bg-amber-50/80 text-stone-700': currentDay && currentDay.gregorian_date !== day.gregorian_date,
+                                                'border border-amber-400 font-semibold': day.is_today && currentDay && currentDay.gregorian_date !== day.gregorian_date
+                                            }"
+                                            class="aspect-square rounded-xl p-1 flex flex-col items-center justify-center relative transition-all duration-150 group">
+                                        
+                                        <span class="text-sm sm:text-base" x-text="toPersianDigits(day.day)"></span>
+
+                                        <template x-if="day.has_logs">
+                                            <span :class="currentDay && currentDay.gregorian_date === day.gregorian_date ? 'bg-amber-300' : 'bg-amber-600'"
+                                                  class="w-1.5 h-1.5 rounded-full mt-0.5"></span>
+                                        </template>
+                                    </button>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Bottom of Left Page -->
+                        <div class="pt-5 border-t border-stone-200/80 flex items-center justify-between">
+                            <button @click="currentDay && selectDate(currentDay.prev_date)"
+                                    class="px-3 py-1.5 text-xs font-medium rounded-lg text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition flex items-center gap-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                </svg>
+                                روز قبل
+                            </button>
+
+                            <div class="text-xs text-stone-500 font-medium">
+                                <span class="inline-block w-2 h-2 rounded-full bg-amber-600 ml-1"></span>
+                                روزهای دارای لاگ
+                            </div>
+
+                            <button @click="currentDay && selectDate(currentDay.next_date)"
+                                    class="px-3 py-1.5 text-xs font-medium rounded-lg text-stone-600 hover:bg-stone-100 hover:text-stone-900 transition flex items-center gap-1">
+                                روز بعد
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </template>
+
+                <template x-if="currentSection === 'diary'">
+                    <!-- Right Page: Daily Worklog Sheet -->
+                    <div class="p-5 sm:p-7 flex flex-col justify-between h-full min-h-0 shadow-page-right relative bg-diary-paper">
+                        <div class="flex-1 min-h-0 flex flex-col">
+                            <!-- Top Day Header -->
+                            <div class="flex items-start justify-between pb-4 border-b border-stone-200 flex-shrink-0" x-show="currentDay">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900" x-text="currentDay ? currentDay.jalali.day_name : ''"></h2>
+                                        <template x-if="currentDay && currentDay.is_today">
+                                            <span class="px-2.5 py-0.5 text-xs rounded-full font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                                                امروز
+                                            </span>
+                                        </template>
+                                    </div>
+                                    <p class="text-sm text-stone-500 mt-1" x-text="currentDay ? currentDay.jalali.formatted : ''"></p>
+                                </div>
+
+                                <div class="flex items-center gap-2 text-left">
+                                    <!-- Sort Dropdown -->
+                                    <div class="relative" @click.away="diarySortOpen = false">
+                                        <button type="button"
+                                                @click="diarySortOpen = !diarySortOpen"
+                                                :disabled="items.length < 2"
+                                                title="مرتب‌سازی"
+                                                class="px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-stone-200/70 disabled:opacity-40 disabled:cursor-not-allowed border border-stone-200 text-xs font-semibold text-stone-600 flex items-center gap-1 transition">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
+                                            </svg>
+                                            مرتب‌سازی
+                                        </button>
+                                        <div x-show="diarySortOpen"
+                                             x-transition
+                                             style="display: none;"
+                                             class="absolute left-0 mt-1 w-40 rounded-xl bg-white shadow-lg border border-stone-200 py-1 z-40 text-right text-xs">
+                                            <button type="button" @click="sortItems('newest')" class="w-full text-right px-3 py-1.5 hover:bg-amber-50 text-stone-700">جدیدترین اول</button>
+                                            <button type="button" @click="sortItems('oldest')" class="w-full text-right px-3 py-1.5 hover:bg-amber-50 text-stone-700">قدیمی‌ترین اول</button>
+                                            <button type="button" @click="sortItems('alpha')" class="w-full text-right px-3 py-1.5 hover:bg-amber-50 text-stone-700">بر اساس حروف الفبا</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="px-3 py-1 rounded-xl bg-stone-100 border border-stone-200 text-xs font-semibold text-stone-600">
+                                        <span class="font-bold text-stone-900 text-sm" x-text="toPersianDigits(items.length)"></span> کار ثبت شده
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bullet Worklog Items List -->
+                            <div x-ref="itemsList" class="mt-4 flex-1 min-h-0 overflow-y-auto pr-1 pl-2 space-y-2 select-text">
+                                <template x-if="items.length === 0">
+                                    <div class="py-14 text-center text-stone-400 select-none">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-2 text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                        </svg>
+                                        <p class="text-sm font-medium">هیچ کاری برای این روز ثبت نشده است.</p>
+                                        <p class="text-xs text-stone-400 mt-1">کاری که انجام دادید را بنویسید و Enter بزنید.</p>
+                                    </div>
+                                </template>
+
+                                <template x-for="(item, idx) in items" :key="item.id ? String(item.id) : ('item-' + idx)">
+                                    <div :data-search-target="'diary-' + item.id"
+                                         :draggable="editingItemId !== item.id"
+                                         @dragstart="onDragStart('diary', item.id, $event)"
+                                         @dragover="onDragOver('diary', item.id, $event)"
+                                         @drop="onDrop('diary', item.id, $event)"
+                                         @dragend="onDragEnd()"
+                                         :class="{
+                                             'opacity-40': dragType === 'diary' && String(draggedId) === String(item.id),
+                                             'border-amber-400 bg-amber-50/70': dragType === 'diary' && String(dragOverId) === String(item.id),
+                                             'opacity-60': item.completed && !(dragType === 'diary' && String(draggedId) === String(item.id)) && !(highlightedType === 'diary' && String(highlightedId) === String(item.id)),
+                                             'ring-2 ring-amber-500 bg-amber-100/90 shadow-md': highlightedType === 'diary' && String(highlightedId) === String(item.id)
+                                         }"
+                                         class="group flex items-start justify-between p-2 rounded-xl hover:bg-stone-100/80 transition-all duration-200 border border-transparent hover:border-stone-200/60">
+                                        <div class="flex items-start gap-2 flex-1 min-w-0 pr-0.5">
+                                            <!-- Drag Handle -->
+                                            <span title="برای تغییر ترتیب بکشید"
+                                                  class="h-6 sm:h-[26px] flex items-center flex-shrink-0 opacity-0 group-hover:opacity-100 text-stone-300 hover:text-stone-500 cursor-grab active:cursor-grabbing select-none transition">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                                                    <path d="M7 4a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm7-12a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                                                </svg>
+                                            </span>
+                                            <div class="h-6 sm:h-[26px] flex items-center flex-shrink-0">
+                                                <input type="checkbox"
+                                                       :checked="!!item.completed"
+                                                       @change="toggleItem(item.id)"
+                                                       class="w-4 h-4 rounded text-diary-accent focus:ring-amber-400 cursor-pointer border-stone-300">
+                                            </div>
+                                            
+                                            <!-- View Mode (Click to Edit) -->
+                                            <span x-show="editingItemId !== item.id"
+                                                  @click="startEditItem(item)"
+                                                  title="برای ویرایش کلیک کنید"
+                                                  :class="item.completed ? 'line-through text-stone-400' : 'text-stone-800'"
+                                                  class="text-sm sm:text-base leading-relaxed whitespace-pre-line [overflow-wrap:anywhere] min-w-0 flex-1 cursor-text rounded px-1 -mx-1 hover:bg-white/70 transition"
+                                                  x-text="item.content"></span>
+
+                                            <!-- Inline Edit Mode -->
+                                            <textarea x-show="editingItemId === item.id"
+                                                      :id="'edit-item-' + item.id"
+                                                      rows="1"
+                                                      x-model="editingItemText"
+                                                      @input="autoResize($el)"
+                                                      @keydown="handleEditKeydown($event, 'diary')"
+                                                      @blur="saveEditItem()"
+                                                      style="max-height: 140px; display: none;"
+                                                      class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-diary-accent ring-2 ring-amber-200/60 outline-none text-stone-800 text-sm sm:text-base leading-relaxed resize-none overflow-y-hidden"></textarea>
+                                        </div>
+
+                                        <div class="h-6 sm:h-[26px] flex items-center flex-shrink-0 ml-1">
+                                            <button @click="deleteItem(item.id)"
+                                                    title="حذف این مورد"
+                                                    class="opacity-0 group-hover:opacity-100 text-stone-400 hover:text-red-600 p-1 rounded-lg hover:bg-red-50 transition">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Item Add Form -->
+                        <div class="pt-4 border-t border-stone-200 mt-2 flex-shrink-0">
+                            <form @submit.prevent="addItem()" class="relative flex items-end">
+                                <textarea rows="1"
+                                          x-model="newItemText"
+                                          x-ref="itemInput"
+                                          @input="autoResize($el)"
+                                          @keydown.enter="handleTextareaEnter($event, 'diary')"
+                                          placeholder="کاری که انجام دادید را بنویسید و Enter بزنید..."
+                                          style="max-height: 120px;"
+                                          class="w-full pl-24 pr-4 py-3 rounded-xl bg-white border border-stone-300 focus:border-diary-accent focus:ring-2 focus:ring-amber-200/50 outline-none text-stone-800 placeholder-stone-400 text-sm sm:text-base transition-colors shadow-sm select-text resize-none overflow-y-hidden leading-relaxed"></textarea>
+                                
+                                <button type="submit"
+                                        :disabled="!newItemText.trim()"
+                                        class="absolute bottom-2.5 left-2 px-3.5 py-1.5 rounded-lg bg-diary-accent text-white font-medium text-xs sm:text-sm hover:bg-diary-accentHover disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1 shadow-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                    </svg>
+                                    ثبت
+                                </button>
+                            </form>
+                            <div class="flex items-center justify-between px-1 mt-2 text-[11px] text-stone-400">
+                                <span><kbd class="px-1.5 py-0.5 rounded bg-stone-200 text-stone-600 font-mono">Enter</kbd> ثبت سریع &bull; <kbd class="px-1.5 py-0.5 rounded bg-stone-200 text-stone-600 font-mono">Shift+Enter</kbd> خط جدید</span>
+                                <span>ذخیره خودکار آفلاین</span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+
+                <!-- ========================================================================= -->
+                <!-- SECTION 2: TODO LIST / BRAIN DUMP (تو دو لیست)                           -->
+                <!-- ========================================================================= -->
+                <template x-if="currentSection === 'todos'">
+                    <!-- Left Page: Summary & Controls -->
+                    <div class="p-5 sm:p-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-stone-200 shadow-page-left bg-gradient-to-r from-diary-paper via-white to-diary-paper/90">
+                        <div>
+                            <div class="pb-4 border-b border-stone-200/80">
+                                <h2 class="text-2xl font-black text-diary-leather">چک‌لیست کارهای ذهنی</h2>
+                                <p class="text-xs text-stone-500 mt-1">کارهایی که در ذهن دارید را اینجا بریزید تا فراموش نشوند.</p>
+                            </div>
+
+                            <!-- Stats Overview -->
+                            <div class="grid grid-cols-2 gap-3 my-6">
+                                <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 text-center">
+                                    <span class="block text-2xl font-black text-amber-900" x-text="toPersianDigits(activeTodosCount)"></span>
+                                    <span class="text-xs font-semibold text-amber-700">کار در انتظار</span>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-stone-100 border border-stone-200 text-center">
+                                    <span class="block text-2xl font-black text-stone-800" x-text="toPersianDigits(completedTodosCount)"></span>
+                                    <span class="text-xs font-semibold text-stone-500">انجام‌شده</span>
+                                </div>
+                            </div>
+
+                            <!-- Productivity Tip / Brain Dump note -->
+                            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200/80 text-xs text-stone-600 leading-relaxed space-y-2">
+                                <div class="flex items-center gap-1.5 font-bold text-stone-800">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    تخلیه ذهن (Brain-Dump):
+                                </div>
+                                <p>این لیست مستقل از روزهای تقویم است. هر ایده‌ای یا کاری که پیش آمد را بلافاصله بنویسید و پس از انجام تیک بزنید تا ذهن‌تان آزاد بماند.</p>
+                            </div>
+                        </div>
+
+                        <!-- Clear Completed Button -->
+                        <div class="pt-4 border-t border-stone-200/80 flex items-center justify-between">
+                            <span class="text-xs text-stone-400">کارهای تیک‌خورده به انتها منتقل می‌شوند.</span>
+                            <button @click="clearCompletedTodos()"
+                                    :disabled="completedTodosCount === 0"
+                                    class="px-3.5 py-1.5 text-xs font-semibold rounded-lg text-red-700 hover:bg-red-50 disabled:opacity-40 disabled:hover:bg-transparent transition flex items-center gap-1 border border-red-200/60">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                                پاکسازی انجام‌شده‌ها
+                            </button>
+                        </div>
+                    </div>
+                </template>
+
+                <template x-if="currentSection === 'todos'">
+                    <!-- Right Page: Todo Checklist Sheet -->
+                    <div class="p-5 sm:p-7 flex flex-col justify-between h-full min-h-0 shadow-page-right relative bg-diary-paper">
+                        <div class="flex-1 min-h-0 flex flex-col">
+                            <!-- Header -->
+                            <div class="flex items-center justify-between pb-4 border-b border-stone-200 flex-shrink-0">
+                                <div>
+                                    <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">لیست کارها</h2>
+                                    <p class="text-sm text-stone-500 mt-1">کارهای در دست اقدام</p>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <!-- Sort Dropdown -->
+                                    <div class="relative" @click.away="todoSortOpen = false">
+                                        <button type="button"
+                                                @click="todoSortOpen = !todoSortOpen"
+                                                :disabled="activeTodosCount < 2"
+                                                title="مرتب‌سازی"
+                                                class="px-2.5 py-1 rounded-xl bg-stone-100 hover:bg-stone-200/70 disabled:opacity-40 disabled:cursor-not-allowed border border-stone-200 text-xs font-semibold text-stone-600 flex items-center gap-1 transition">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" />
+                                            </svg>
+                                            مرتب‌سازی
+                                        </button>
+                                        <div x-show="todoSortOpen"
+                                             x-transition
+                                             style="display: none;"
+                                             class="absolute left-0 mt-1 w-40 rounded-xl bg-white shadow-lg border border-stone-200 py-1 z-40 text-right text-xs">
+                                            <button type="button" @click="sortTodos('newest')" class="w-full text-right px-3 py-1.5 hover:bg-amber-50 text-stone-700">جدیدترین اول</button>
+                                            <button type="button" @click="sortTodos('oldest')" class="w-full text-right px-3 py-1.5 hover:bg-amber-50 text-stone-700">قدیمی‌ترین اول</button>
+                                            <button type="button" @click="sortTodos('alpha')" class="w-full text-right px-3 py-1.5 hover:bg-amber-50 text-stone-700">بر اساس حروف الفبا</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="px-3 py-1 rounded-xl bg-stone-100 border border-stone-200 text-xs font-semibold text-stone-600">
+                                        مجموع: <span class="font-bold text-stone-900" x-text="toPersianDigits(todos.length)"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Todos List -->
+                            <div class="mt-4 flex-1 min-h-0 overflow-y-auto pr-1 pl-2 space-y-2 select-text">
+                                <template x-if="todos.length === 0">
+                                    <div class="py-14 text-center text-stone-400 select-none">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-2 text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                                        </svg>
+                                        <p class="text-sm font-medium">هیچ کاری در تو دو لیست نیست!</p>
+                                        <p class="text-xs text-stone-400 mt-1">کاری که در ذهن دارید را بنویسید و Enter بزنید.</p>
+                                    </div>
+                                </template>
+
+                                <!-- Active Tasks -->
+                                <template x-for="(todo, idx) in visibleActiveTodos" :key="todo.id ? String(todo.id) : ('todo-act-' + idx)">
+                                    <div :data-search-target="'todos-' + todo.id"
+                                         :draggable="editingTodoId !== todo.id"
+                                         @dragstart="onDragStart('todos', todo.id, $event)"
+                                         @dragover="onDragOver('todos', todo.id, $event)"
+                                         @drop="onDrop('todos', todo.id, $event)"
+                                         @dragend="onDragEnd()"
+                                         :class="{
+                                             'opacity-40': dragType === 'todos' && String(draggedId) === String(todo.id),
+                                             'border-amber-400 bg-amber-50/70': dragType === 'todos' && String(dragOverId) === String(todo.id),
+                                             'ring-2 ring-amber-500 bg-amber-100/90 shadow-md': highlightedType === 'todos' && String(highlightedId) === String(todo.id)
+                                         }"
+                                         class="perf-list-item group flex items-start justify-between p-2.5 rounded-xl hover:bg-stone-100/90 transition-all border border-transparent hover:border-stone-200/60">
+                                        <div class="flex items-start gap-2.5 flex-1 min-w-0">
+                                            <!-- Drag Handle -->
+                                            <span title="برای تغییر ترتیب بکشید"
+                                                  class="h-6 sm:h-[26px] flex items-center flex-shrink-0 opacity-0 group-hover:opacity-100 text-stone-300 hover:text-stone-500 cursor-grab active:cursor-grabbing select-none transition">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 20 20" fill="currentColor">
+                                                    <path d="M7 4a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm7-12a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 6a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                                                </svg>
+                                            </span>
+                                            <div class="h-6 sm:h-[26px] flex items-center flex-shrink-0">
+                                                <input type="checkbox"
+                                                       :checked="todo.completed"
+                                                       @change="toggleTodo(todo.id)"
+                                                       class="w-4 h-4 rounded text-diary-accent focus:ring-amber-400 cursor-pointer border-stone-300">
+                                            </div>
+
+                                            <!-- View Mode (Click to Edit) -->
+                                            <span x-show="editingTodoId !== todo.id"
+                                                  @click="startEditTodo(todo)"
+                                                  title="برای ویرایش کلیک کنید"
+                                                  class="text-stone-800 text-sm sm:text-base leading-relaxed whitespace-pre-line [overflow-wrap:anywhere] min-w-0 flex-1 cursor-text rounded px-1 -mx-1 hover:bg-white/70 transition"
+                                                  x-text="todo.title"></span>
+
+                                            <!-- Inline Edit Mode -->
+                                            <textarea x-show="editingTodoId === todo.id"
+                                                      :id="'edit-todo-' + todo.id"
+                                                      rows="1"
+                                                      x-model="editingTodoTitle"
+                                                      @input="autoResize($el)"
+                                                      @keydown="handleEditKeydown($event, 'todos')"
+                                                      @blur="saveEditTodo()"
+                                                      style="max-height: 140px; display: none;"
+                                                      class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-diary-accent ring-2 ring-amber-200/60 outline-none text-stone-800 text-sm sm:text-base leading-relaxed resize-none overflow-y-hidden"></textarea>
+                                        </div>
+
+                                        <div class="h-6 sm:h-[26px] flex items-center flex-shrink-0 ml-1">
+                                            <button @click="deleteTodo(todo.id)"
+                                                    title="حذف این کار"
+                                                    class="opacity-0 group-hover:opacity-100 text-stone-400 hover:text-red-600 p-1 rounded-lg hover:bg-red-50 transition">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- Divider for completed items if any -->
+                                <template x-if="completedTodos.length > 0">
+                                    <div class="pt-3 pb-1">
+                                        <div class="flex items-center gap-2 text-xs text-stone-400 font-semibold">
+                                            <span>کارهای انجام‌شده</span>
+                                            <div class="flex-1 h-px bg-stone-200"></div>
+                                        </div>
+                                    </div>
+                                </template>
+
+                                <!-- Completed Tasks (Strike-through) -->
+                                <template x-for="(todo, idx) in visibleCompletedTodos" :key="todo.id ? String(todo.id) : ('todo-comp-' + idx)">
+                                    <div :data-search-target="'todos-' + todo.id"
+                                         :class="highlightedType === 'todos' && String(highlightedId) === String(todo.id) ? 'ring-2 ring-amber-500 bg-amber-100/90 opacity-100 shadow-md' : 'bg-stone-100/50 hover:bg-stone-100 opacity-60'"
+                                         class="perf-list-item group flex items-start justify-between p-2 rounded-xl transition-all">
+                                        <div class="flex items-start gap-3 flex-1 min-w-0">
+                                            <div class="h-6 sm:h-[26px] flex items-center flex-shrink-0">
+                                                <input type="checkbox"
+                                                       :checked="todo.completed"
+                                                       @change="toggleTodo(todo.id)"
+                                                       class="w-4 h-4 rounded text-diary-accent focus:ring-amber-400 cursor-pointer border-stone-300">
+                                            </div>
+                                            <span x-show="editingTodoId !== todo.id"
+                                                  @click="startEditTodo(todo)"
+                                                  title="برای ویرایش کلیک کنید"
+                                                  class="line-through text-stone-500 text-sm sm:text-base leading-relaxed whitespace-pre-line [overflow-wrap:anywhere] min-w-0 flex-1 cursor-text"
+                                                  x-text="todo.title"></span>
+                                            <textarea x-show="editingTodoId === todo.id"
+                                                      :id="'edit-todo-' + todo.id"
+                                                      rows="1"
+                                                      x-model="editingTodoTitle"
+                                                      @input="autoResize($el)"
+                                                      @keydown="handleEditKeydown($event, 'todos')"
+                                                      @blur="saveEditTodo()"
+                                                      style="max-height: 140px; display: none;"
+                                                      class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-diary-accent ring-2 ring-amber-200/60 outline-none text-stone-800 text-sm sm:text-base leading-relaxed resize-none overflow-y-hidden"></textarea>
+                                        </div>
+
+                                        <button @click="deleteTodo(todo.id)"
+                                                title="حذف"
+                                                class="opacity-0 group-hover:opacity-100 text-stone-400 hover:text-red-600 p-1 rounded-lg hover:bg-red-50 transition flex-shrink-0 ml-1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </template>
+
+                                <template x-if="hasMoreActiveTodos || hasMoreCompletedTodos">
+                                    <div class="pt-2 pb-1 text-center">
+                                        <button type="button"
+                                                @click="showMoreTodos()"
+                                                class="px-4 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-semibold text-stone-700 border border-stone-200 transition">
+                                            نمایش موارد بیشتر...
+                                        </button>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Todo Add Form -->
+                        <div class="pt-4 border-t border-stone-200 mt-2 flex-shrink-0">
+                            <form @submit.prevent="addTodo()" class="relative flex items-end">
+                                <textarea rows="1"
+                                          x-model="newTodoTitle"
+                                          x-ref="todoInput"
+                                          @input="autoResize($el)"
+                                          @keydown.enter="handleTextareaEnter($event, 'todos')"
+                                          placeholder="کار جدیدی که در ذهن دارید را بنویسید و Enter بزنید..."
+                                          style="max-height: 120px;"
+                                          class="w-full pl-24 pr-4 py-3 rounded-xl bg-white border border-stone-300 focus:border-diary-accent focus:ring-2 focus:ring-amber-200/50 outline-none text-stone-800 placeholder-stone-400 text-sm sm:text-base transition-colors shadow-sm select-text resize-none overflow-y-hidden leading-relaxed"></textarea>
+                                
+                                <button type="submit"
+                                        :disabled="!newTodoTitle.trim()"
+                                        class="absolute bottom-2.5 left-2 px-3.5 py-1.5 rounded-lg bg-diary-accent text-white font-medium text-xs sm:text-sm hover:bg-diary-accentHover disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-1 shadow-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                    </svg>
+                                    افزودن
+                                </button>
+                            </form>
+                            <div class="flex items-center justify-between px-1 mt-2 text-[11px] text-stone-400">
+                                <span><kbd class="px-1.5 py-0.5 rounded bg-stone-200 text-stone-600 font-mono">Enter</kbd> ثبت سریع &bull; <kbd class="px-1.5 py-0.5 rounded bg-stone-200 text-stone-600 font-mono">Shift+Enter</kbd> خط جدید</span>
+                                <span>تودولیست سراسری و همیشگی</span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+
+
+                <!-- ========================================================================= -->
+                <!-- SECTION 3: ALARMS & REMINDERS (آلارم‌ها و یادآورها)                         -->
+                <!-- ========================================================================= -->
+                <template x-if="currentSection === 'alarms'">
+                    <!-- Left Page: Add Alarm Form & Test -->
+                    <div class="p-5 sm:p-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-l border-stone-200 shadow-page-left bg-gradient-to-r from-diary-paper via-white to-diary-paper/90">
+                        <div>
+                            <div class="pb-3 border-b border-stone-200/80">
+                                <h2 class="text-2xl font-black text-diary-leather">افزودن آلارم جدید</h2>
+                                <p class="text-xs text-stone-500 mt-1">تنظیم ساعت و روزهای یادآوری در پس‌زمینه دسکتاپ</p>
+                            </div>
+
+                            <!-- Add Form -->
+                            <form @submit.prevent="createAlarm()" class="space-y-3.5 mt-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-stone-600 mb-1">ساعت یادآوری (۲۴ ساعته)</label>
+                                        <input type="time"
+                                               x-model="newAlarm.time"
+                                               required
+                                               class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm focus:border-diary-accent focus:ring-1 focus:ring-amber-300 outline-none font-mono bg-white" />
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-stone-600 mb-1">تکرار در روزهای هفته</label>
+                                        <select x-model="newAlarm.recurrence"
+                                                class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm focus:border-diary-accent focus:ring-1 focus:ring-amber-300 outline-none bg-white">
+                                            <option value="all">همه روزها (شنبه تا جمعه)</option>
+                                            <option value="even">روزهای زوج (شنبه، دوشنبه، چهارشنبه)</option>
+                                            <option value="odd">روزهای فرد (یکشنبه، سه‌شنبه، پنج‌شنبه)</option>
+                                            <option value="weekdays">روزهای کاری (شنبه تا چهارشنبه)</option>
+                                            <option value="custom">روزهای دلخواه (انتخاب دستی)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Custom days checkboxes -->
+                                <div x-show="newAlarm.recurrence === 'custom'" x-transition class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                                    <span class="block text-[11px] font-semibold text-stone-600 mb-2">روزهای مورد نظر را انتخاب کنید:</span>
+                                    <div class="grid grid-cols-4 gap-2 text-xs">
+                                        <label class="flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" value="0" x-model="newAlarm.custom_days" class="rounded text-amber-800 focus:ring-amber-400">
+                                            <span>شنبه</span>
+                                        </label>
+                                        <label class="flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" value="1" x-model="newAlarm.custom_days" class="rounded text-amber-800 focus:ring-amber-400">
+                                            <span>یکشنبه</span>
+                                        </label>
+                                        <label class="flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" value="2" x-model="newAlarm.custom_days" class="rounded text-amber-800 focus:ring-amber-400">
+                                            <span>دوشنبه</span>
+                                        </label>
+                                        <label class="flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" value="3" x-model="newAlarm.custom_days" class="rounded text-amber-800 focus:ring-amber-400">
+                                            <span>سه‌شنبه</span>
+                                        </label>
+                                        <label class="flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" value="4" x-model="newAlarm.custom_days" class="rounded text-amber-800 focus:ring-amber-400">
+                                            <span>چهارشنبه</span>
+                                        </label>
+                                        <label class="flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" value="5" x-model="newAlarm.custom_days" class="rounded text-amber-800 focus:ring-amber-400">
+                                            <span>پنج‌شنبه</span>
+                                        </label>
+                                        <label class="flex items-center gap-1.5 cursor-pointer">
+                                            <input type="checkbox" value="6" x-model="newAlarm.custom_days" class="rounded text-amber-800 focus:ring-amber-400">
+                                            <span>جمعه</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-stone-600 mb-1">متن نوتیفیکیشن</label>
+                                    <input type="text"
+                                           x-model="newAlarm.message"
+                                           placeholder="مثلاً: کارهای امروز خود را در سررسید بنویسید..."
+                                           class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs sm:text-sm focus:border-diary-accent focus:ring-1 focus:ring-amber-300 outline-none bg-white select-text" />
+                                </div>
+
+                                <button type="submit"
+                                        class="w-full py-2.5 rounded-xl bg-diary-accent text-white font-medium text-xs sm:text-sm hover:bg-diary-accentHover transition shadow-sm flex items-center justify-center gap-1.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                    </svg>
+                                    ذخیره و فعال‌سازی یادآور
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Test Notification Button -->
+                        <div class="pt-4 border-t border-stone-200/80 flex items-center justify-between">
+                            <span class="text-xs text-stone-500">آلارم‌ها در پس‌زمینه بررسی می‌شوند.</span>
+                            <button type="button"
+                                    @click="testDesktopNotification()"
+                                    class="text-xs text-amber-800 hover:text-amber-950 font-medium underline flex items-center gap-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                                تست نوتیفیکیشن دسکتاپ
+                            </button>
+                        </div>
+                    </div>
+                </template>
+
+                <template x-if="currentSection === 'alarms'">
+                    <!-- Right Page: Alarms List -->
+                    <div class="p-5 sm:p-7 flex flex-col justify-between shadow-page-right relative bg-diary-paper">
+                        <div>
+                            <!-- Header -->
+                            <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+                                <div>
+                                    <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">لیست آلارم‌ها</h2>
+                                    <p class="text-sm text-stone-500 mt-1">یادآورهای زمان‌بندی‌شده</p>
+                                </div>
+                                <div class="px-3 py-1 rounded-xl bg-stone-100 border border-stone-200 text-xs font-semibold text-stone-600">
+                                    فعال: <span class="font-bold text-stone-900" x-text="toPersianDigits(activeAlarmsCount)"></span>
+                                </div>
+                            </div>
+
+                            <!-- List -->
+                            <div class="mt-4 overflow-y-auto max-h-[440px] pr-1 pl-2 space-y-2.5">
+                                <template x-if="alarms.length === 0">
+                                    <div class="py-16 text-center text-stone-400 select-none">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-2 text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        <p class="text-sm font-medium">هیچ آلارمی تنظیم نشده است.</p>
+                                        <p class="text-xs text-stone-400 mt-1">از فرم سمت راست یک یادآور جدید ثبت کنید.</p>
+                                    </div>
+                                </template>
+
+                                <template x-for="(al, idx) in alarms" :key="al.id ? String(al.id) : ('al-' + idx)">
+                                    <div :data-search-target="'alarms-' + al.id"
+                                         class="p-3.5 rounded-2xl border transition-all flex items-center justify-between"
+                                         :class="{
+                                             'ring-2 ring-amber-500 bg-amber-100/90 shadow-md opacity-100': highlightedType === 'alarms' && String(highlightedId) === String(al.id),
+                                             'bg-amber-50/50 border-amber-200/90 shadow-sm': al.is_active && !(highlightedType === 'alarms' && String(highlightedId) === String(al.id)),
+                                             'bg-stone-50 border-stone-200 opacity-60': !al.is_active && !(highlightedType === 'alarms' && String(highlightedId) === String(al.id))
+                                         }">
+                                        <div class="flex items-center gap-3.5">
+                                            <span class="text-2xl font-black text-diary-leather font-mono tracking-wider" x-text="al.time"></span>
+                                            <div>
+                                                <div class="flex items-center gap-1.5">
+                                                    <span class="text-xs font-bold px-2.5 py-0.5 rounded-md"
+                                                          :class="al.is_active ? 'bg-amber-100 text-amber-900' : 'bg-stone-200 text-stone-700'"
+                                                          x-text="getRecurrenceLabel(al.recurrence, al.custom_days)"></span>
+                                                </div>
+                                                <p class="text-xs text-stone-600 mt-1 line-clamp-1" x-text="al.message"></p>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex items-center gap-2">
+                                            <!-- Toggle Active Button -->
+                                            <button @click="toggleAlarm(al.id)"
+                                                    :title="al.is_active ? 'غیرفعال‌سازی' : 'فعال‌سازی'"
+                                                    class="px-2.5 py-1 rounded-lg border text-xs font-semibold transition"
+                                                    :class="al.is_active ? 'bg-green-100 border-green-300 text-green-800' : 'bg-stone-200 border-stone-300 text-stone-600'">
+                                                <span x-text="al.is_active ? 'فعال' : 'خاموش'"></span>
+                                            </button>
+
+                                            <!-- Delete Button -->
+                                            <button @click="deleteAlarm(al.id)"
+                                                    title="حذف یادآور"
+                                                    class="text-stone-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-red-50 transition">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Footer Info -->
+                        <div class="pt-4 border-t border-stone-200 text-xs text-stone-400 text-left">
+                            نوتیفیکیشن حتی هنگام بسته بودن پنجره ارسال می‌شود.
+                        </div>
+                    </div>
+                </template>
+
+
+                <!-- ========================================================================= -->
+                <!-- SECTION 4: NOTES (یادداشت‌ها - شبیه Apple Notes)                         -->
+                <!-- ========================================================================= -->
+                <template x-if="currentSection === 'notes'">
+                    <!-- Right Page: Notes List -->
+                    <div class="p-5 sm:p-7 flex flex-col justify-between h-full min-h-0 border-b lg:border-b-0 lg:border-l border-stone-200 shadow-page-left bg-gradient-to-r from-diary-paper via-white to-diary-paper/90">
+                        <div class="flex-1 min-h-0 flex flex-col">
+                            <!-- Header + New Note Button -->
+                            <div class="flex items-center justify-between pb-4 border-b border-stone-200/80 flex-shrink-0">
+                                <div>
+                                    <h2 class="text-2xl font-black text-diary-leather">یادداشت‌ها</h2>
+                                    <p class="text-xs text-stone-500 mt-1">یادداشت‌های آزاد با ذخیره خودکار</p>
+                                </div>
+                                <button type="button"
+                                        @click="createNote()"
+                                        class="px-3.5 py-2 rounded-xl bg-diary-accent text-white font-semibold text-xs hover:bg-diary-accentHover transition shadow-sm flex items-center gap-1.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                    </svg>
+                                    یادداشت جدید
+                                </button>
+                            </div>
+
+                            <!-- Notes List -->
+                            <div class="mt-4 flex-1 min-h-0 overflow-y-auto pr-1 pl-1 space-y-2">
+                                <template x-if="notes.length === 0">
+                                    <div class="py-16 text-center text-stone-400 select-none">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-12 h-12 mx-auto mb-2 text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                        <p class="text-sm font-medium">هنوز هیچ یادداشتی ندارید.</p>
+                                        <p class="text-xs text-stone-400 mt-1">روی «یادداشت جدید» کلیک کنید تا اولین نوت خود را بنویسید.</p>
+                                    </div>
+                                </template>
+
+                                <template x-for="(note, idx) in notes" :key="note.id ? String(note.id) : ('note-' + idx)">
+                                    <div :data-search-target="'notes-' + note.id"
+                                         @click="selectNote(note.id)"
+                                         :class="{
+                                             'ring-2 ring-amber-500 bg-amber-100/90 border-amber-400 shadow-md': highlightedType === 'notes' && String(highlightedId) === String(note.id),
+                                             'bg-amber-50/90 border-amber-300 shadow-sm ring-1 ring-amber-200/70': String(activeNoteId) === String(note.id) && !(highlightedType === 'notes' && String(highlightedId) === String(note.id)),
+                                             'bg-white/80 hover:bg-stone-100/80 border-stone-200/80': String(activeNoteId) !== String(note.id) && !(highlightedType === 'notes' && String(highlightedId) === String(note.id))
+                                         }"
+                                         class="perf-list-item group p-3.5 rounded-2xl border cursor-pointer transition-all flex items-start justify-between gap-2">
+                                        <div class="flex-1 min-w-0">
+                                            <h3 class="text-sm font-bold text-stone-900 truncate"
+                                                x-text="note.title && note.title.trim() ? note.title : 'یادداشت بدون عنوان'"></h3>
+                                            <div class="flex items-center gap-2 mt-1 text-xs text-stone-500">
+                                                <span class="text-[11px] font-medium text-amber-800/80 flex-shrink-0"
+                                                      x-text="formatNoteDate(note.updated_at || note.created_at)"></span>
+                                                <span class="text-stone-300">&bull;</span>
+                                                <span class="truncate text-stone-500"
+                                                      x-text="note.previewText && note.previewText.trim() ? note.previewText : 'متن اضافه نشده...'"></span>
+                                            </div>
+                                        </div>
+
+                                        <button type="button"
+                                                @click.stop="deleteNote(note.id)"
+                                                title="حذف یادداشت"
+                                                class="opacity-0 group-hover:opacity-100 text-stone-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-red-50 transition flex-shrink-0">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Summary -->
+                        <div class="pt-4 border-t border-stone-200/80 flex items-center justify-between text-xs text-stone-400 flex-shrink-0">
+                            <span>مرتب‌شده بر اساس آخرین ویرایش</span>
+                            <span>مجموع: <span class="font-bold text-stone-700" x-text="toPersianDigits(notes.length)"></span> یادداشت</span>
+                        </div>
+                    </div>
+                </template>
+
+                <template x-if="currentSection === 'notes'">
+                    <!-- Left Page: Apple Notes Rich Editor -->
+                    <div class="p-5 sm:p-7 flex flex-col justify-between h-full min-h-0 shadow-page-right relative bg-diary-paper">
+                        <template x-if="!activeNote">
+                            <div class="flex-1 flex flex-col items-center justify-center text-center text-stone-400 select-none">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-16 h-16 mb-3 text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                                <p class="text-base font-bold text-stone-600">یادداشتی انتخاب نشده است</p>
+                                <p class="text-xs text-stone-400 mt-1 mb-4">یک یادداشت از لیست انتخاب کنید یا یادداشت جدید بسازید.</p>
+                                <button type="button"
+                                        @click="createNote()"
+                                        class="px-4 py-2 rounded-xl bg-diary-accent text-white font-semibold text-xs hover:bg-diary-accentHover transition shadow-sm flex items-center gap-1.5">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                    </svg>
+                                    ساخت یادداشت جدید
+                                </button>
+                            </div>
+                        </template>
+
+                        <template x-if="activeNote">
+                            <div class="flex-1 min-h-0 flex flex-col">
+                                <!-- Top Formatting Toolbar (Apple Notes style) -->
+                                <div class="flex items-center justify-between gap-2 pb-3 border-b border-stone-200 flex-shrink-0 flex-wrap">
+                                    <div class="flex items-center gap-1 bg-stone-100/90 p-1 rounded-xl border border-stone-200/80">
+                                        <button type="button" @mousedown.prevent="formatNote('formatBlock', 'H2')" title="تیتر بزرگ"
+                                                class="px-2 py-1 rounded-lg text-xs font-extrabold text-stone-700 hover:bg-white transition">H</button>
+                                        <button type="button" @mousedown.prevent="formatNote('formatBlock', 'DIV')" title="متن عادی"
+                                                class="px-2 py-1 rounded-lg text-xs font-medium text-stone-600 hover:bg-white transition">T</button>
+                                        <span class="w-px h-4 bg-stone-300 mx-0.5"></span>
+                                        <button type="button" @mousedown.prevent="formatNote('bold')" title="ضخیم (Bold)"
+                                                class="px-2 py-1 rounded-lg text-xs font-black text-stone-700 hover:bg-white transition">B</button>
+                                        <button type="button" @mousedown.prevent="formatNote('italic')" title="کج (Italic)"
+                                                class="px-2 py-1 rounded-lg text-xs italic font-serif font-bold text-stone-700 hover:bg-white transition">I</button>
+                                        <button type="button" @mousedown.prevent="formatNote('underline')" title="زیرخط (Underline)"
+                                                class="px-2 py-1 rounded-lg text-xs underline font-semibold text-stone-700 hover:bg-white transition">U</button>
+                                        <span class="w-px h-4 bg-stone-300 mx-0.5"></span>
+                                        <button type="button" @mousedown.prevent="formatNote('insertUnorderedList')" title="لیست نقطه‌ای"
+                                                class="p-1.5 rounded-lg text-stone-700 hover:bg-white transition">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                                            </svg>
+                                        </button>
+                                        <button type="button" @mousedown.prevent="formatNote('insertOrderedList')" title="لیست شماره‌ای"
+                                                class="px-1.5 py-1 rounded-lg text-[11px] font-bold text-stone-700 hover:bg-white transition">1.</button>
+                                        <button type="button" @mousedown.prevent="insertChecklist()" title="افزودن چک‌لیست تعاملی"
+                                                class="px-2 py-1 rounded-lg text-xs font-semibold text-amber-800 hover:bg-amber-50 transition flex items-center gap-1">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                            </svg>
+                                            چک‌لیست
+                                        </button>
+                                    </div>
+
+                                    <span class="text-[11px] font-medium text-stone-400" x-text="noteSaveStatus || formatNoteDate(activeNote.updated_at)"></span>
+                                </div>
+
+                                <!-- Note Title Input -->
+                                <input type="text"
+                                       x-ref="noteTitleInput"
+                                       x-model="activeNoteTitle"
+                                       @input="scheduleNoteSave()"
+                                       @keydown.enter.prevent="$refs.noteEditor && $refs.noteEditor.focus()"
+                                       placeholder="عنوان یادداشت..."
+                                       class="w-full pt-4 pb-2 bg-transparent border-0 border-b border-stone-200/70 focus:border-diary-accent outline-none text-xl sm:text-2xl font-black text-stone-900 placeholder-stone-300 select-text flex-shrink-0" />
+
+                                <!-- Rich Contenteditable Body -->
+                                <div x-ref="noteEditor"
+                                     contenteditable="true"
+                                     data-placeholder="یادداشت خود را اینجا بنویسید..."
+                                     @input="scheduleNoteSave()"
+                                     @change="handleNoteEditorChange($event)"
+                                     @keydown="handleNoteEditorKeydown($event)"
+                                     @click="handleNoteEditorClick($event)"
+                                     class="note-editor-area flex-1 min-h-0 overflow-y-auto pt-3 pb-4 pr-1 pl-2 outline-none text-stone-800 text-sm sm:text-base leading-relaxed select-text"></div>
+
+                                <!-- Editor Footer -->
+                                <div class="pt-3 border-t border-stone-200/80 flex items-center justify-between text-[11px] text-stone-400 flex-shrink-0">
+                                    <span>ذخیره خودکار آنی فعال است</span>
+                                    <button type="button"
+                                            @click="deleteNote(activeNote.id)"
+                                            class="text-red-600/80 hover:text-red-700 font-semibold flex items-center gap-1">
+                                        حذف این یادداشت
+                                    </button>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full text-center py-2 text-xs text-stone-400">
+        سررسید کاری روزانه &bull; نرم‌افزار دسکتاپ مستقل اوبونتو و ویندوز
+    </footer>
+
+    <!-- In-App Custom Confirmation Modal (Non-blocking, zero crash on Linux Wayland/Windows) -->
+    <div x-show="confirmModal.show"
+         x-transition:enter="transition ease-out duration-150"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-100"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+         style="display: none;"
+         @keydown.escape.window="confirmNo()">
+        <div @click.away="confirmNo()"
+             class="w-full max-w-sm bg-white rounded-2xl p-5 shadow-2xl border border-stone-200 text-stone-800">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-900 flex items-center justify-center flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-stone-900" x-text="confirmModal.title"></h3>
+                    <p class="text-xs text-stone-500 mt-0.5" x-text="confirmModal.message"></p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 mt-4 pt-3 border-t border-stone-100">
+                <button type="button"
+                        @click="confirmNo()"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold text-stone-600 hover:bg-stone-100 transition">
+                    انصراف
+                </button>
+                <button type="button"
+                        @click="confirmYes()"
+                        class="px-4 py-2 rounded-xl text-xs font-semibold bg-red-600 hover:bg-red-700 text-white shadow-sm transition">
+                    حذف شود
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Renderer JavaScript Logic -->
+    <script src="renderer.js"></script>
+</body>
+</html>

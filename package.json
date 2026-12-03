@@ -1,0 +1,75 @@
+{
+  "name": "worklog-desktop",
+  "version": "1.0.0",
+  "description": "سررسید کاری روزانه برای ثبت کارهای روزانه و آماده‌سازی برای دیلی‌ها",
+  "main": "src/main.js",
+  "homepage": "https://worklog.local",
+  "author": "Ali <ali@local.dev>",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "build:deb": "electron-builder --linux deb",
+    "build:win": "electron-builder --windows nsis"
+  },
+  "build": {
+    "appId": "ir.worklog.desktop",
+    "productName": "Worklog",
+    "compression": "maximum",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "assets/**/*"
+    ],
+    "linux": {
+      "target": [
+        "deb",
+        "AppImage"
+      ],
+      "icon": "assets/icon.png",
+      "category": "Office",
+      "synopsis": "سررسید کاری روزانه",
+      "description": "نرم‌افزار ثبت کارهای روزانه با تقویم شمسی و یادآور هوشمند",
+      "maintainer": "Ali <ali@local.dev>"
+    },
+    "deb": {
+      "packageName": "worklog-desktop",
+      "compression": "xz"
+    },
+    "appImage": {
+      "compression": "xz"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Worklog",
+      "differentialPackage": false,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "dependencies": {
+    "jalaali-js": "^1.2.7"
+  },
+  "devDependencies": {
+    "electron": "^45.4.1",
+    "electron-builder": "^26.8.1"
+  }
+}
